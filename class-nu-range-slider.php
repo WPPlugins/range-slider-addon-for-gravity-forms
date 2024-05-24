@@ -58,7 +58,7 @@ class GFRangeSliderAddOn extends GFAddOn {
 			array(
 				'handle'  => 'gfrs_nouislider',
 				'src'     => $this->get_base_url() . '/assets/js/nouislider.min.js',
-				'version' => time(),
+				'version' => $this->_version,
 				'deps'    => array( 'jquery' ),
 				'enqueue'  => array(
 					array( 'field_types' => array( 'nurslider' ) ),
@@ -68,7 +68,7 @@ class GFRangeSliderAddOn extends GFAddOn {
 			array(
 				'handle'  => 'gfrs_wnumb',
 				'src'     => $this->get_base_url() . '/assets/js/wNumb.js',
-				'version' => time(),
+				'version' => $this->_version,
 				'deps'    => array( 'jquery' ),
 				'enqueue'  => array(
 					array( 'field_types' => array( 'nurslider' ) ),
@@ -78,7 +78,7 @@ class GFRangeSliderAddOn extends GFAddOn {
 			array(
 				'handle'  => 'gfgpa_editor',
 				'src'     => $this->get_base_url() . '/assets/js/noui_form_editor.js',
-				'version' => time(),
+				'version' => $this->_version,
 				'deps'    => array( 'jquery' ),
 				'enqueue'  => array(
 						array( 'admin_page' => array( 'form_editor' ) ),
@@ -94,7 +94,7 @@ class GFRangeSliderAddOn extends GFAddOn {
 			array(
 				'handle'  => 'gfrs_nouislider',
 				'src'     => $this->get_base_url() . '/assets/css/nouislider.css',
-				'version' => time(),
+				'version' => $this->_version,
 				'enqueue' => array(
 						array( 'field_types' => array( 'nurslider' ) ),
 						array( 'admin_page' => array( 'form_editor' ) )
@@ -103,7 +103,7 @@ class GFRangeSliderAddOn extends GFAddOn {
 			array(
 				'handle'  => 'gfrs_style',
 				'src'     => $this->get_base_url() . '/assets/css/gfrs_style.css',
-				'version' => time(),
+				'version' => $this->_version,
 				'enqueue' => array(
 					array( 'field_types' => array( 'nurslider' ) ),
 				)
@@ -158,6 +158,14 @@ class GFRangeSliderAddOn extends GFAddOn {
 					</li>
 				</ul>
 			</li>
+
+			<li class="rangeDValueGField field_setting">
+				<label for="field_admin_label" class="inline">
+					<?php _e("Default Value", "gravityforms"); ?>
+					<?php gform_tooltip("defaultValueGField"); ?>
+				</label>
+				<input type="text" id="rangeDValueGField" name="rangeDValueGField" onChange="SetFieldProperty('rangeDValueGField', this.value);" />
+			</li>
 			<li class="showValueGField field_setting">
 				<label for="field_admin_label" class="inline">
 					<?php _e("Show Value", "gravityforms"); ?>
@@ -192,16 +200,11 @@ class GFRangeSliderAddOn extends GFAddOn {
 		<?php
 	}
 
-
-
-
 	public function gfrs_advanced_settings( $position, $form_id ) {
 		if ( $position == 550 ) {
 		    $this->gfrs_fields_settings_tab_content( GFAPI::get_form( $form_id ) );
 		}
 	}
-
-
 
 	function gfrs_editor_script() {
 		?>
@@ -215,6 +218,7 @@ class GFRangeSliderAddOn extends GFAddOn {
 	        fieldSettings.nurslider += ", .rangeValueMax";
 	        fieldSettings.nurslider += ", .showValueGField";
 	        fieldSettings.nurslider += ", .valuePrefixGField";
+	        fieldSettings.nurslider += ", .rangeDValueGField";
 
 	       	jQuery(document).bind("gform_load_field_settings", function(event, field, form){
 	            jQuery("#rangeValueMin").val( field["rangeValueMin"] );
@@ -222,12 +226,12 @@ class GFRangeSliderAddOn extends GFAddOn {
 	            jQuery("#rangeValueMax").val( field["rangeValueMax"] );
 				jQuery("#showValueGField").val( field["showValueGField"] );
 				jQuery("#valuePrefixGField").val( field["valuePrefixGField"] );
+				jQuery("#rangeDValueGField").val( field["rangeDValueGField"] );
 	        });
 	    </script>
 
 	    <?php
 	}
-
 
 	function gfrs_rangeslider_set_defaults() {
 		?>
@@ -238,11 +242,10 @@ class GFRangeSliderAddOn extends GFAddOn {
     	        field.rangeValueStep = 1;
     	        field.showValueGField = "";
               	field.valuePrefixGField = "$";
+              	field.defaultValueGField = "50";
     	    break;
     	<?php
 	}
-
-
 
 	function gfrs_slider_calculation_merge_tags( $merge_tags, $form_id, $fields, $element_id ) {
 
@@ -279,7 +282,7 @@ class GFRangeSliderAddOn extends GFAddOn {
 
         if (count($fields_data) === 0) { return; }
 
-        wp_enqueue_script('gfrs_data', $this->get_base_url() . '/assets/js/gfrs_active.js', array( 'jquery' ), time() );
+        wp_enqueue_script('gfrs_data', $this->get_base_url() . '/assets/js/gfrs_active.js', array( 'jquery' ), $this->_version );
         wp_localize_script('gfrs_data', 'gfrsData_'.$form_id, array(
             'elements' =>  $fields_data
             )
@@ -287,17 +290,15 @@ class GFRangeSliderAddOn extends GFAddOn {
 
 	}
 
-
 	function gfrs_add_tooltips() {
 		$tooltips['gfrs_min'] = esc_html__("Type minimum value in number.", "gravityforms");
 		$tooltips['showValueGField'] = esc_html__("You can hide and show range slider value.", "gravityforms");
 		$tooltips['gfrs_prefix'] = esc_html__("Add prefix for showing in tooltips before number.", "gravityforms");
 		$tooltips['gfrs_max'] = esc_html__("Type maximum value in number", "gravityforms");
 		$tooltips['gfrs_step'] = esc_html__("Type step in number", "gravityforms");
+		$tooltips['defaultValueGField'] = esc_html__("Type default value", "gravityforms");
 
 		return $tooltips;
 	}
-
-
 
 }

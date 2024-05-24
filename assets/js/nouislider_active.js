@@ -1,14 +1,9 @@
 "use strict";
 
-
-
 jQuery(document).bind("gform_load_field_settings", function(event, field, form){
-
-
 
     var slider = document.getElementById('gfrs_rangeslider_3'),
         inputNumber = document.getElementById('input_3');
-
 
     var start = [inputNumber.value.replace( /[^\d.]/g, '' )];
 
@@ -25,8 +20,6 @@ jQuery(document).bind("gform_load_field_settings", function(event, field, form){
         });
 
     }
-
-
 
     var minValue = inputNumber.value;
 

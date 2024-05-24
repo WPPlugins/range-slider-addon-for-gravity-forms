@@ -57,10 +57,7 @@ class GF_Field_NURSlider extends GF_Field {
             $value = ( $min + $max ) / 2;
         }
 
-
-
-
-        $input = '<div class="ginput_container">';
+        $input = '<div class="ginput_container ginput_container_nurslider">';
 
         $input .= '<div id="gfrs_rangeslider_'. $id .'"></div>';
         
@@ -87,7 +84,7 @@ class GF_Field_NURSlider extends GF_Field {
                 var options = {
                     start: start,
                     connect: 'lower',
-                    tooltips: true,
+                    tooltips: false,
                     range: {
                         'min': $min,
                         'max': $max
@@ -96,24 +93,13 @@ class GF_Field_NURSlider extends GF_Field {
                         decimals: 0,
                         thousand: ',',
                         prefix: '$prefix'
-                    }),
-                    tooltips: [ wNumb({
-                        decimals: 0,
-                        thousand: ',',
-                        prefix: '$prefix'
-                    })]
+                    })
                 };
 
                 if( $step != '' ) {
                     options.step = $step;
                 } else {
                     options.step = 1;
-                }
-
-                if( '$showValue' != '' ) {
-                    options.tooltips = true;
-                } else {
-                    options.tooltips = false;
                 }
 
                 noUiSlider.create(slider, options )

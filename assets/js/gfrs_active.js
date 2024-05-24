@@ -14,6 +14,8 @@ $j(document).bind("gform_post_render", function (event, form_id) {
     $j.each(getFieldsData, function (index, data) {
         var value = jQuery.parseJSON(data);
 
+        console.log(value);
+
         if( ! $j("#gfrs_rangeslider_"+ value['id']).hasClass('noUi-target') ) {
 
             var inputId = jQuery("#input_"+ form_id + "_" + value['id']);
@@ -21,7 +23,7 @@ $j(document).bind("gform_post_render", function (event, form_id) {
             var slider = document.getElementById(`gfrs_rangeslider_${value['id']}`);
 
             var options = {
-                start: start,
+                start: parseInt(value['rangeDValueGField']) ? parseInt(value['rangeDValueGField']) : start,
                 connect: 'lower',
                 range: {
                     'min': parseInt(value['rangeValueMin']),
