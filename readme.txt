@@ -4,7 +4,7 @@ Tags: gravity forms, range slider, slider input, wordpress slider, gravity form 
 Requires at least: 4.0
 Requires PHP: 5.6
 Tested up to: 6.5.3
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html
 
@@ -32,6 +32,10 @@ A simple and nice plugin to add range slider to pick number or customize data ea
 Installation is fairly straight forward. Install it from the WordPress plugin repository. 
 
 == Change log ==
+= 1.1.1 =
+* Multi step issue fix
+* Bug Fixs
+
 = 1.1.0 =
 * Add default value option
 * Slider Library update

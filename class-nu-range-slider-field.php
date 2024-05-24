@@ -54,7 +54,7 @@ class GF_Field_NURSlider extends GF_Field {
         $step       = isset( $this->rangeValueStep ) && '' != $this->rangeValueStep ? $this->rangeValueStep : 1;
 
         if( '' == $value ) {
-            $value = ( $min + $max ) / 2;
+            $value = isset( $this->rangeDValueGField ) && '' != $this->rangeDValueGField ? $this->rangeDValueGField :  ( $min + $max ) / 2;
         }
 
         $input = '<div class="ginput_container ginput_container_nurslider">';
