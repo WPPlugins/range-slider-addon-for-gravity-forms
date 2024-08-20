@@ -2,8 +2,8 @@
 /*
 Plugin Name: Range Slider Addon For Gravity Forms
 Plugin Url: https://pluginscafe.com
-Version: 1.1.1
-Description: A simple and nice plugin to add range slider to pick data easily.
+Version: 1.1.2
+Description: A simple and nice plugin to add range slider to pick data easily in gravity forms.
 Author: KaisarAhmmed
 Author URI: https://pluginscafe.com
 License: GPLv2 or later
@@ -14,7 +14,7 @@ if ( !defined( 'ABSPATH' ) ) {
 }
 
 
-define( 'GF_NU_RANGE_SLIDER_ADDON_VERSION', '1.1.1' );
+define( 'GF_NU_RANGE_SLIDER_ADDON_VERSION', '1.1.2' );
 
 add_action( 'gform_loaded', array( 'GF_NU_Range_Slider_AddOn_Bootstrap', 'load' ), 5 );
 
