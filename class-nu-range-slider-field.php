@@ -1,19 +1,18 @@
 <?php
 
-if ( ! class_exists( 'GFForms' ) ) 
+if (! class_exists('GFForms'))
     die();
-
 
 class GF_Field_NURSlider extends GF_Field {
 
     public $type = 'nurslider';
 
-	
+
     public function get_form_editor_field_title() {
-        return( esc_attr__( 'Range Slider', 'gravityforms' ) );
+        return (esc_attr__('Range Slider', 'gravityforms'));
     }
 
-	public function get_form_editor_field_settings() {
+    public function get_form_editor_field_settings() {
         return array(
             'conditional_logic_field_setting',
             'prepopulate_field_setting',
@@ -31,46 +30,45 @@ class GF_Field_NURSlider extends GF_Field {
         return true;
     }
 
-    public function get_field_input( $form, $value = '', $entry = null ) {
+    public function get_field_input($form, $value = '', $entry = null) {
 
         $is_entry_detail = $this->is_entry_detail();
-		$is_form_editor  = $this->is_form_editor();
-		$is_admin        = $is_entry_detail || $is_form_editor;
+        $is_form_editor  = $this->is_form_editor();
+        $is_admin        = $is_entry_detail || $is_form_editor;
 
-		$form_id  = $form['id'];
-		$id       = intval( $this->id );
-		$field_id = $is_admin || $form_id == 0  ? "input_$id" : 'input_' . $form_id . "_$id";
+        $form_id  = $form['id'];
+        $id       = intval($this->id);
+        $field_id = $is_admin || $form_id == 0  ? "input_$id" : 'input_' . $form_id . "_$id";
 
-		$size          = $this->size;
-		$disabled_text = $is_form_editor ? "disabled='disabled'" : '';
-		$class_suffix  = $is_entry_detail ? '_admin' : '';
-		$class         = $this->type . ' ' .$size . $class_suffix;
+        $size          = $this->size;
+        $disabled_text = $is_form_editor ? "disabled='disabled'" : '';
+        $class_suffix  = $is_entry_detail ? '_admin' : '';
+        $class         = $this->type . ' ' . $size . $class_suffix;
         $invalid_attribute  = $this->failed_validation ? 'aria-invalid="true"' : 'aria-invalid="false"';
 
-        $min        = isset( $this->rangeValueMin ) && '' != $this->rangeValueMin ? $this->rangeValueMin : 1;
-        $max        = isset( $this->rangeValueMax ) && '' != $this->rangeValueMax ? $this->rangeValueMax : 100;
-        $prefix     = isset( $this->valuePrefixGField ) && '' != $this->valuePrefixGField ? $this->valuePrefixGField : "$";
-        $showValue  = isset( $this->showValueGField ) && '' != $this->showValueGField ? $this->showValueGField : "";
-        $step       = isset( $this->rangeValueStep ) && '' != $this->rangeValueStep ? $this->rangeValueStep : 1;
+        $min        = isset($this->rangeValueMin) && '' != $this->rangeValueMin ? $this->rangeValueMin : 1;
+        $max        = isset($this->rangeValueMax) && '' != $this->rangeValueMax ? $this->rangeValueMax : 100;
+        $prefix     = isset($this->valuePrefixGField) && '' != $this->valuePrefixGField ? $this->valuePrefixGField : "$";
+        $showValue  = isset($this->showValueGField) && '' != $this->showValueGField ? $this->showValueGField : "";
+        $step       = isset($this->rangeValueStep) && '' != $this->rangeValueStep ? $this->rangeValueStep : 1;
 
-        if( '' == $value ) {
-            $value = isset( $this->rangeDValueGField ) && '' != $this->rangeDValueGField ? $this->rangeDValueGField :  ( $min + $max ) / 2;
+        if ('' == $value) {
+            $value = isset($this->rangeDValueGField) && '' != $this->rangeDValueGField ? $this->rangeDValueGField : ($min + $max) / 2;
         }
 
         $input = '<div class="ginput_container ginput_container_nurslider">';
 
-        $input .= '<div id="gfrs_rangeslider_'. $id .'"></div>';
-        
-        $input .= '<input type="hidden" name="input_'. $id .'" id="'. $field_id .'" value="'. $value .'" class="'. $class .'" '. $invalid_attribute .' />';
-        
+        $input .= '<div id="gfrs_rangeslider_' . $id . '"></div>';
+
+        $input .= '<input type="hidden" name="input_' . $id . '" id="' . $field_id . '" value="' . $value . '" class="' . $class . '" ' . $invalid_attribute . ' />';
+
         $input .= '</div>';
 
-        $script = $this->gfrs_admin_script( $id, $min, $max, $prefix, $showValue, $step );
+        $script = $this->gfrs_admin_script($id, $min, $max, $prefix, $showValue, $step);
 
-        if(is_admin()) $input .= "<script>$script</script>";
+        if (is_admin()) $input .= "<script>$script</script>";
 
         return $input;
-
     }
 
     function gfrs_admin_script($id, $min, $max, $prefix, $showValue, $step) {
@@ -112,70 +110,63 @@ class GF_Field_NURSlider extends GF_Field {
 
 
 
-    public function get_value_merge_tag( $value, $input_id, $entry, $form, $modifier, $raw_value, $url_encode, $esc_html, $format, $nl2br ) {
-
-        return GFCommon::format_number( $value, $this->numberFormat );
-  
-     }
-
-     public function get_value_submission( $field_values, $get_from_post_global_var = true ) {
-
-		$value = $this->get_input_value_submission( 'input_' . $this->id, $this->inputName, $field_values, $get_from_post_global_var );
-
-		if ( $this->numberFormat == 'currency' ) {
-			require_once( GFCommon::get_base_path() . '/currency.php' );
-			$currency = new RGCurrency( GFCommon::get_currency() );
-			$value    = $currency->to_number( $value );
-		} else if ( $this->numberFormat == 'decimal_comma' ) {
-			$value = GFCommon::clean_number( $value, 'decimal_comma' );
-		} else if ( $this->numberFormat == 'decimal_dot' ) {
-			$value = GFCommon::clean_number( $value, 'decimal_dot' );
-		}
-
-		return $value;
-	}
-    
-    
-    public function validate( $value, $form ) {
-
-        // the POST value has already been converted from currency or decimal_comma to decimal_dot and then cleaned in get_field_value()
-  
-        $value     = GFCommon::maybe_add_leading_zero( $value );
-
-		$raw_value = rgar($_POST, 'input_' . $this->id, '');
-        
-        $requires_valid_number = ! rgblank( $raw_value ) && ! $this->has_calculation() ;
-
-        if ( ! $requires_valid_number ) {
-           $this->failed_validation  = true;
-           $this->validation_message = empty( $this->errorMessage ) ? $this->get_failed_validation_message() : $this->errorMessage;
-        }
-  
+    public function get_value_merge_tag($value, $input_id, $entry, $form, $modifier, $raw_value, $url_encode, $esc_html, $format, $nl2br) {
+        return GFCommon::format_number($value, $this->numberFormat);
     }
 
-    public function get_value_save_entry( $value, $form, $input_name, $lead_id, $lead ) {
+    public function get_value_submission($field_values, $get_from_post_global_var = true) {
+
+        $value = $this->get_input_value_submission('input_' . $this->id, $this->inputName, $field_values, $get_from_post_global_var);
+
+        if ($this->numberFormat == 'currency') {
+            require_once(GFCommon::get_base_path() . '/currency.php');
+            $currency = new RGCurrency(GFCommon::get_currency());
+            $value    = $currency->to_number($value);
+        } else if ($this->numberFormat == 'decimal_comma') {
+            $value = GFCommon::clean_number($value, 'decimal_comma');
+        } else if ($this->numberFormat == 'decimal_dot') {
+            $value = GFCommon::clean_number($value, 'decimal_dot');
+        }
+
+        return $value;
+    }
+
+
+    public function validate($value, $form) {
+
+        // the POST value has already been converted from currency or decimal_comma to decimal_dot and then cleaned in get_field_value()
+
+        $value     = GFCommon::maybe_add_leading_zero($value);
+
+        $raw_value = rgar($_POST, 'input_' . $this->id, '');
+
+        $requires_valid_number = ! rgblank($raw_value) && ! $this->has_calculation();
+
+        if (! $requires_valid_number) {
+            $this->failed_validation  = true;
+            $this->validation_message = empty($this->errorMessage) ? esc_html__('This field is required.', 'gravityforms') : $this->errorMessage;
+        }
+    }
+
+    public function get_value_save_entry($value, $form, $input_name, $lead_id, $lead) {
         return $value;
     }
 
 
     public function is_value_submission_array() {
-        return false; 
+        return false;
     }
 
-    public function get_value_entry_detail( $value, $currency = '', $use_text = false, $format = 'html', $media = 'screen' ) {
+    public function get_value_entry_detail($value, $currency = '', $use_text = false, $format = 'html', $media = 'screen') {
 
-        return GFCommon::format_number( $value, $this->numberFormat );
+        return GFCommon::format_number($value, $this->numberFormat);
+    }
 
-	}
+    public function get_value_entry_list($value, $entry, $field_id, $columns, $form) {
 
-    public function get_value_entry_list( $value, $entry, $field_id, $columns, $form ) {
-
-		return GFCommon::format_number( $value, $this->numberFormat );
-
-	}
-
-  
+        return GFCommon::format_number($value, $this->numberFormat);
+    }
 }
 
 
-GF_Fields::register( new GF_Field_NURSlider() );
+GF_Fields::register(new GF_Field_NURSlider());
