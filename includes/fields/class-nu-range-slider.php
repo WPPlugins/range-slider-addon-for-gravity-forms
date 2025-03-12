@@ -57,7 +57,7 @@ class GFRangeSliderAddOn extends GFAddOn {
 		$scripts = array(
 			array(
 				'handle'  => 'gfrs_nouislider',
-				'src'     => $this->get_base_url() . '/assets/js/nouislider.min.js',
+				'src'     => $this->get_base_url() . '/../../assets/js/nouislider.min.js',
 				'version' => $this->_version,
 				'deps'    => array('jquery'),
 				'enqueue'  => array(
@@ -67,7 +67,7 @@ class GFRangeSliderAddOn extends GFAddOn {
 			),
 			array(
 				'handle'  => 'gfrs_wnumb',
-				'src'     => $this->get_base_url() . '/assets/js/wNumb.js',
+				'src'     => $this->get_base_url() . '/../../assets/js/wNumb.js',
 				'version' => $this->_version,
 				'deps'    => array('jquery'),
 				'enqueue'  => array(
@@ -77,7 +77,7 @@ class GFRangeSliderAddOn extends GFAddOn {
 			),
 			array(
 				'handle'  => 'gfgpa_editor',
-				'src'     => $this->get_base_url() . '/assets/js/noui_form_editor.js',
+				'src'     => $this->get_base_url() . '/../../assets/js/noui_form_editor.js',
 				'version' => $this->_version,
 				'deps'    => array('jquery'),
 				'enqueue'  => array(
@@ -93,7 +93,7 @@ class GFRangeSliderAddOn extends GFAddOn {
 		$styles = array(
 			array(
 				'handle'  => 'gfrs_nouislider',
-				'src'     => $this->get_base_url() . '/assets/css/nouislider.css',
+				'src'     => $this->get_base_url() . '/../../assets/css/nouislider.css',
 				'version' => $this->_version,
 				'enqueue' => array(
 					array('field_types' => array('nurslider')),
@@ -125,26 +125,26 @@ class GFRangeSliderAddOn extends GFAddOn {
 ?>
 
 		<li class="gravitycafe_range_slider field_setting">
-			<p style="margin: 0 0 2px;"><?php _e("Range options", "gravityforms"); ?></p>
+			<p style="margin: 0 0 2px;"><?php esc_html_e("Range options", "range-slider-addon-for-gravity-forms"); ?></p>
 			<ul class="range_data" style="display:flex; flex-wrap:wrap; gap:20px;">
 				<li class="rangeValueMin field_setting">
 					<input type="number" name="rangeValueMin" id="rangeValueMin" onChange="SetFieldProperty('rangeValueMin', this.value);">
 					<label for="rangeValueMin">
-						<?php _e("Min", "gravityforms"); ?>
+						<?php esc_html_e("Min", "range-slider-addon-for-gravity-forms"); ?>
 						<?php gform_tooltip("gfrs_min"); ?>
 					</label>
 				</li>
 				<li class="rangeValueStep field_setting">
 					<input type="number" name="rangeValueStep" id="rangeValueStep" onChange="SetFieldProperty('rangeValueStep', this.value);">
 					<label for="rangeValueStep">
-						<?php _e("Step", "gravityforms"); ?>
+						<?php esc_html_e("Step", "range-slider-addon-for-gravity-forms"); ?>
 						<?php gform_tooltip("gfrs_step"); ?>
 					</label>
 				</li>
 				<li class="rangeValueMax field_setting">
 					<input type="number" name="rangeValueMax" id="rangeValueMax" onChange="SetFieldProperty('rangeValueMax', this.value);">
 					<label for="rangeValueMax">
-						<?php _e("Max", "gravityforms"); ?>
+						<?php esc_html_e("Max", "range-slider-addon-for-gravity-forms"); ?>
 						<?php gform_tooltip("gfrs_max"); ?>
 					</label>
 				</li>
@@ -153,14 +153,14 @@ class GFRangeSliderAddOn extends GFAddOn {
 
 		<li class="rangeDValueGField field_setting">
 			<label for="field_admin_label" class="inline">
-				<?php _e("Default Value", "gravityforms"); ?>
+				<?php esc_html_e("Default Value", "range-slider-addon-for-gravity-forms"); ?>
 				<?php gform_tooltip("defaultValueGField"); ?>
 			</label>
 			<input type="text" id="rangeDValueGField" name="rangeDValueGField" onChange="SetFieldProperty('rangeDValueGField', this.value);" />
 		</li>
 		<li class="showValueGField field_setting">
 			<label for="field_admin_label" class="inline">
-				<?php _e("Show Value", "gravityforms"); ?>
+				<?php esc_html_e("Show Value", "range-slider-addon-for-gravity-forms"); ?>
 				<?php gform_tooltip("showValueGField"); ?>
 			</label>
 			<select name="showValueGField" id="showValueGField" onChange="SetFieldProperty('showValueGField', this.value);">
@@ -170,7 +170,7 @@ class GFRangeSliderAddOn extends GFAddOn {
 		</li>
 		<li class="valuePrefixGField field_setting">
 			<label for="valuePrefixGField" class="inline">
-				<?php _e("Prefix", "gravityforms"); ?>
+				<?php esc_html_e("Prefix", "range-slider-addon-for-gravity-forms"); ?>
 				<?php gform_tooltip("gfrs_prefix"); ?>
 			</label>
 			<input type="text" id="valuePrefixGField" name="valuePrefixGField" onChange="SetFieldProperty('valuePrefixGField', this.value);" />
@@ -277,7 +277,7 @@ class GFRangeSliderAddOn extends GFAddOn {
 			return;
 		}
 
-		wp_enqueue_script('gfrs_data', $this->get_base_url() . '/assets/js/gfrs_active.js', array('jquery'), $this->_version);
+		wp_enqueue_script('gfrs_data', $this->get_base_url() . '/../../assets/js/gfrs_active.js', array('jquery'), $this->_version, true);
 		wp_localize_script(
 			'gfrs_data',
 			'gfrsData_' . $form_id,
@@ -288,12 +288,12 @@ class GFRangeSliderAddOn extends GFAddOn {
 	}
 
 	function gfrs_add_tooltips() {
-		$tooltips['gfrs_min'] = esc_html__("Type minimum value in number.", "gravityforms");
-		$tooltips['showValueGField'] = esc_html__("You can hide and show range slider value.", "gravityforms");
-		$tooltips['gfrs_prefix'] = esc_html__("Add prefix for showing in tooltips before number.", "gravityforms");
-		$tooltips['gfrs_max'] = esc_html__("Type maximum value in number", "gravityforms");
-		$tooltips['gfrs_step'] = esc_html__("Type step in number", "gravityforms");
-		$tooltips['defaultValueGField'] = esc_html__("Type default value", "gravityforms");
+		$tooltips['gfrs_min'] = esc_html__("Type minimum value in number.", "range-slider-addon-for-gravity-forms");
+		$tooltips['showValueGField'] = esc_html__("You can hide and show range slider value.", "range-slider-addon-for-gravity-forms");
+		$tooltips['gfrs_prefix'] = esc_html__("Add prefix for showing in tooltips before number.", "range-slider-addon-for-gravity-forms");
+		$tooltips['gfrs_max'] = esc_html__("Type maximum value in number", "range-slider-addon-for-gravity-forms");
+		$tooltips['gfrs_step'] = esc_html__("Type step in number", "range-slider-addon-for-gravity-forms");
+		$tooltips['defaultValueGField'] = esc_html__("Type default value", "range-slider-addon-for-gravity-forms");
 
 		return $tooltips;
 	}

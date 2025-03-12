@@ -9,7 +9,7 @@ class GF_Field_NURSlider extends GF_Field {
 
 
     public function get_form_editor_field_title() {
-        return (esc_attr__('Range Slider', 'gravityforms'));
+        return (esc_attr__('Range Slider', 'range-slider-addon-for-gravity-forms'));
     }
 
     public function get_form_editor_field_settings() {
@@ -144,7 +144,7 @@ class GF_Field_NURSlider extends GF_Field {
 
         if (! $requires_valid_number) {
             $this->failed_validation  = true;
-            $this->validation_message = empty($this->errorMessage) ? esc_html__('This field is required.', 'gravityforms') : $this->errorMessage;
+            $this->validation_message = empty($this->errorMessage) ? esc_html__('This field is required.', 'range-slider-addon-for-gravity-forms') : $this->errorMessage;
         }
     }
 
