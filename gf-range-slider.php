@@ -1,14 +1,17 @@
 <?php
-/*
-Plugin Name: Range Slider Addon for Gravity Forms
-Plugin Url: https://pluginscafe.com/plugin/range-slider-for-gravity-forms-pro/
-Version: 1.1.7
-Description: A sleek, lightweight, and customizable range slider designed for selecting numbers or data within Gravity Forms.
-Author: PluginsCafe
-Author URI: https://pluginscafe.com
-License: GPLv2 or later
-Text Domain: range-slider-addon-for-gravity-forms
-*/
+
+/**
+ * Plugin Name: Range Slider Addon for Gravity Forms
+ * Plugin URI: https://pluginscafe.com/plugin/range-slider-for-gravity-forms-pro/
+ * Version: 1.1.8
+ * Description: A sleek, lightweight, and customizable range slider designed for selecting numbers or data within Gravity Forms.
+ * Author: PluginsCafe
+ * Author URI: https://pluginscafe.com
+ * License: GPL-2.0+
+ * License URI: http://www.gnu.org/licenses/gpl-2.0.txt
+ * Text Domain: range-slider-addon-for-gravity-forms
+ * Domain Path: /languages/
+ */
 if (!defined('ABSPATH')) {
     exit;
 }
@@ -63,7 +66,7 @@ if (is_admin()) {
     require_once 'includes/admin/class-menu.php';
 }
 
-define('GF_NU_RANGE_SLIDER_ADDON_VERSION', '1.1.7');
+define('GF_NU_RANGE_SLIDER_ADDON_VERSION', '1.1.8');
 define('GF_NU_RANGE_SLIDER_URL', plugin_dir_url(__FILE__));
 add_action('gform_loaded', array('GF_NU_Range_Slider_AddOn_Bootstrap', 'load'), 5);
 class GF_NU_Range_Slider_AddOn_Bootstrap {
@@ -85,4 +88,29 @@ class GF_NU_Range_Slider_AddOn_Bootstrap {
 
 function gf_nu_range_slider() {
     return GFRangeSliderAddOn::get_instance();
+}
+
+
+add_action('admin_init', 'gf_nu_range_slider_after_update');
+function gf_nu_range_slider_after_update() {
+    if (! is_admin() || ! current_user_can('manage_options')) {
+        return;
+    }
+
+    $saved_version   = get_option('gf_nurs_version');
+    $current_version = GF_NU_RANGE_SLIDER_ADDON_VERSION;
+    $should_redirect = false;
+
+    if ($saved_version === false) {
+        $should_redirect = true;
+    } elseif (version_compare($saved_version, $current_version, '<')) {
+        $should_redirect = true;
+    }
+
+    if ($should_redirect) {
+        update_option('gf_nurs_version', $current_version);
+        $redirect_url = admin_url('options-general.php?page=range-slider-for-gravity-forms');
+        wp_safe_redirect($redirect_url);
+        exit;
+    }
 }
